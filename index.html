@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7b5d0">
+<title>My Voice Free</title>
+<style>
+:root{--pink:#e85b9b;--pale:#fff0f6;--ink:#342332;--muted:#806b79;--line:#f3d6e3}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#fff7fb,#fce5f0);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;color:var(--ink)}
+.wrap{max-width:900px;margin:auto;padding:22px 16px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#f49ac2,#d9438a);display:grid;place-items:center;color:white;font-size:25px;box-shadow:0 8px 22px #e85b9b40}
+h1{font-size:23px;margin:0}.sub{font-size:13px;color:var(--muted)}.pill{background:#fff;border:1px solid var(--line);padding:8px 12px;border-radius:30px;font-size:12px;color:#a83270}
+.hero{background:linear-gradient(120deg,#e95b9b,#f39ac0);border-radius:24px;padding:23px;color:white;box-shadow:0 12px 30px #d84d8b30;margin-bottom:18px}
+.hero h2{margin:0 0 8px;font-size:22px}.hero p{margin:0;line-height:1.6;font-size:14px;opacity:.96}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:19px;box-shadow:0 8px 24px #8f47630d}
+.card h3{margin:0 0 6px;font-size:17px}.hint{font-size:13px;color:var(--muted);line-height:1.55;margin:0 0 14px}
+textarea,select,input{width:100%;border:1px solid var(--line);border-radius:13px;padding:12px;background:#fffafd;color:var(--ink);font:inherit;outline:none}
+textarea{min-height:125px;resize:vertical}label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}
+.row{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.btn{border:0;border-radius:13px;padding:11px 15px;font:600 14px system-ui;cursor:pointer;background:var(--pink);color:#fff}.btn.secondary{background:#fff0f6;color:#a83270;border:1px solid var(--line)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.status{margin-top:12px;font-size:13px;color:#8b4c6b;line-height:1.5}.wide{grid-column:1/-1}.meter{height:7px;background:#fbe3ee;border-radius:8px;overflow:hidden;margin-top:12px}.meter span{display:block;width:0;height:100%;background:#e85b9b}
+footer{text-align:center;color:#9b8190;font-size:12px;margin-top:22px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.top{align-items:flex-start}.pill{font-size:11px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="brand"><div class="logo">♫</div><div><h1>My Voice</h1><div class="sub">Free voice studio</div></div></div>
+ <div class="pill">🌸 Pink Edition · Free MVP</div>
+</header>
+<section class="hero">
+ <h2>আপনার লেখা, আপনার কণ্ঠের পথে</h2>
+ <p>বাংলা ও English টেক্সট লিখে আপনার ডিভাইসে থাকা Text-to-Speech কণ্ঠে শুনুন। নিজের অডিও রেকর্ড ও ডাউনলোডও করতে পারবেন।</p>
+</section>
+<main class="grid">
+ <section class="card wide">
+  <h3>✍️ Text to Speech</h3><p class="hint">লেখা লিখুন, ভাষা বেছে নিন, তারপর Play চাপুন। এটি আপনার ফোন/ব্রাউজারের উপলব্ধ কণ্ঠ ব্যবহার করে—এখনো AI voice clone নয়।</p>
+  <textarea id="text" placeholder="এখানে বাংলা অথবা English লিখুন...">আসসালামু আলাইকুম। My Voice-এ আপনাকে স্বাগতম।</textarea>
+  <div class="grid" style="margin-top:10px">
+   <div><label for="lang">ভাষা</label><select id="lang"><option value="bn-BD">বাংলা</option><option value="en-US">English</option></select></div>
+   <div><label for="voice">ডিভাইসের কণ্ঠ</label><select id="voice"><option value="">Default voice</option></select></div>
+  </div>
+  <div class="row"><button class="btn" id="play">▶ Play</button><button class="btn secondary" id="stop">■ Stop</button></div>
+  <div class="status" id="speechStatus">কণ্ঠের তালিকা লোড হচ্ছে…</div>
+ </section>
+ <section class="card">
+  <h3>🎙️ নিজের অডিও রেকর্ড</h3><p class="hint">এখানে নিজের কণ্ঠ রেকর্ড করে MP3 নয়, ব্রাউজার-সমর্থিত অডিও ফরম্যাটে ডাউনলোড করতে পারবেন।</p>
+  <div class="row"><button class="btn" id="record">● রেকর্ড শুরু</button><button class="btn secondary" id="finish" disabled>রেকর্ড শেষ</button></div>
+  <div class="meter"><span id="meter"></span></div><div class="status" id="recStatus">রেকর্ডিং শুরু করতে অনুমতি দিন।</div>
+  <audio id="audio" controls style="width:100%;margin-top:10px;display:none"></audio>
+  <div class="row"><a id="download" class="btn secondary" style="display:none;text-decoration:none" download="my-voice-recording.webm">অডিও ডাউনলোড</a></div>
+ </section>
+ <section class="card">
+  <h3>👤 Voice Profile</h3><p class="hint">এই প্রাথমিক সংস্করণে আপনার রেকর্ডিং করা যাবে। সেটিকে AI দিয়ে ক্লোন করে নতুন লেখা বলানোর সুবিধা এখনো যুক্ত হয়নি।</p>
+  <label>প্রোফাইলের নাম</label><input id="profile" value="My Voice" placeholder="আপনার নাম"/>
+  <div class="row"><button class="btn secondary" id="save">নাম সংরক্ষণ</button></div><div class="status" id="profileStatus">প্রোফাইলের নাম এই ব্রাউজারে রাখা হবে।</div>
+ </section>
+ <section class="card wide">
+  <h3>ℹ️ ফ্রি ব্যবহারের তথ্য</h3>
+  <p class="hint">এই MVP-তে কোনো পেইড API বা সাবস্ক্রিপশন নেই। Text-to-Speech আপনার ডিভাইসের speech engine-এর ওপর নির্ভর করে; বাংলা কণ্ঠ না থাকলে ফোনের Text-to-Speech সেটিংসে বাংলা voice data যোগ করতে হতে পারে। বন্ধুদের সঙ্গে ফাইলটি শেয়ার করলে তারাও নিজেদের ডিভাইসে চালাতে পারবে। অনলাইনে সবার জন্য চালু করতে আলাদা hosting লাগবে।</p>
+ </section>
+</main>
+<footer>My Voice Free · প্রাথমিক পরীক্ষামূলক সংস্করণ</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let voices=[], recorder=null, chunks=[], stream=null;
+function loadVoices(){
+ if(!('speechSynthesis' in window)){ $('speechStatus').textContent='এই ব্রাউজারে Text-to-Speech সমর্থিত নয়।'; return; }
+ voices=speechSynthesis.getVoices();
+ const sel=$('voice'); sel.innerHTML='<option value="">Default voice</option>';
+ voices.forEach((v,i)=>{const o=document.createElement('option');o.value=i;o.textContent=v.name+' ('+v.lang+')';sel.appendChild(o)});
+ $('speechStatus').textContent=voices.length?'ডিভাইসের '+voices.length+'টি কণ্ঠ পাওয়া গেছে।':'ডিভাইসে আলাদা কণ্ঠ পাওয়া যায়নি; Default ব্যবহার হবে।';
+}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}
+$('play').onclick=()=>{
+ const t=$('text').value.trim(); if(!t){$('speechStatus').textContent='আগে কিছু লেখা লিখুন।';return}
+ if(!('speechSynthesis' in window)){ $('speechStatus').textContent='এই ব্রাউজারে TTS নেই।';return}
+ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t);u.lang=$('lang').value;
+ const v=$('voice').value;if(v!==''&&voices[Number(v)])u.voice=voices[Number(v)];
+ u.onstart=()=>$('speechStatus').textContent='অডিও চলছে…';u.onend=()=>$('speechStatus').textContent='প্লেব্যাক শেষ।';u.onerror=()=>$('speechStatus').textContent='কণ্ঠ চালাতে সমস্যা হয়েছে।';
+ speechSynthesis.speak(u);
+};
+$('stop').onclick=()=>{if('speechSynthesis'in window)speechSynthesis.cancel();$('speechStatus').textContent='বন্ধ করা হয়েছে।'};
+$('record').onclick=async()=>{
+ try{
+  if(!navigator.mediaDevices||!window.MediaRecorder)throw new Error('এই ব্রাউজারে রেকর্ডিং সমর্থিত নয়।');
+  stream=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];
+  recorder=new MediaRecorder(stream);recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  recorder.onstop=()=>{const blob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});const url=URL.createObjectURL(blob);$('audio').src=url;$('audio').style.display='block';$('download').href=url;$('download').style.display='inline-block';$('recStatus').textContent='রেকর্ডিং তৈরি হয়েছে। ডাউনলোড করতে পারেন।';stream.getTracks().forEach(t=>t.stop());$('meter').style.width='100%'};
+  recorder.start();$('record').disabled=true;$('finish').disabled=false;$('recStatus').textContent='রেকর্ডিং চলছে…';$('meter').style.width='35%';
+ }catch(e){$('recStatus').textContent=e.message||'মাইক্রোফোন ব্যবহার করা যায়নি।'}
+};
+$('finish').onclick=()=>{if(recorder&&recorder.state!=='inactive')recorder.stop();$('record').disabled=false;$('finish').disabled=true};
+$('save').onclick=()=>{$('profileStatus').textContent='প্রোফাইলের নাম: '+$('profile').value+' (এই ব্রাউজারে সংরক্ষিত)';try{localStorage.setItem('myvoice-profile',$('profile').value)}catch(e){}};
+try{const n=localStorage.getItem('myvoice-profile');if(n)$('profile').value=n}catch(e){}
+</script>
+</body>
+</html>
