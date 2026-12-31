@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="bn">
 <head>
@@ -5,148 +6,348 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f7b5d0">
 <title>My Voice Free</title>
+
 <style>
-:root{--pink:#e85b9b;--pale:#fff0f6;--ink:#342332;--muted:#806b79;--line:#f3d6e3}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#fff7fb,#fce5f0);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;color:var(--ink)}
-.wrap{max-width:900px;margin:auto;padding:22px 16px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
-.brand{display:flex;align-items:center;gap:11px}.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#f49ac2,#d9438a);display:grid;place-items:center;color:white;font-size:25px;box-shadow:0 8px 22px #e85b9b40}
-h1{font-size:23px;margin:0}.sub{font-size:13px;color:var(--muted)}.pill{background:#fff;border:1px solid var(--line);padding:8px 12px;border-radius:30px;font-size:12px;color:#a83270}
-.hero{background:linear-gradient(120deg,#e95b9b,#f39ac0);border-radius:24px;padding:23px;color:white;box-shadow:0 12px 30px #d84d8b30;margin-bottom:18px}
-.hero h2{margin:0 0 8px;font-size:22px}.hero p{margin:0;line-height:1.6;font-size:14px;opacity:.96}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:19px;box-shadow:0 8px 24px #8f47630d}
-.card h3{margin:0 0 6px;font-size:17px}.hint{font-size:13px;color:var(--muted);line-height:1.55;margin:0 0 14px}
-textarea,select,input{width:100%;border:1px solid var(--line);border-radius:13px;padding:12px;background:#fffafd;color:var(--ink);font:inherit;outline:none}
-textarea{min-height:125px;resize:vertical}label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}
-.row{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.btn{border:0;border-radius:13px;padding:11px 15px;font:600 14px system-ui;cursor:pointer;background:var(--pink);color:#fff}.btn.secondary{background:#fff0f6;color:#a83270;border:1px solid var(--line)}.btn:disabled{opacity:.5;cursor:not-allowed}
-.status{margin-top:12px;font-size:13px;color:#8b4c6b;line-height:1.5}.wide{grid-column:1/-1}.meter{height:7px;background:#fbe3ee;border-radius:8px;overflow:hidden;margin-top:12px}.meter span{display:block;width:0;height:100%;background:#e85b9b}
+:root{
+  --pink:#e85b9b;
+  --pale:#fff0f6;
+  --ink:#342332;
+  --muted:#806b79;
+  --line:#f3d6e3;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:linear-gradient(145deg,#fff7fb,#fce5f0);
+  font-family:system-ui,sans-serif;
+  color:var(--ink);
+}
+.wrap{max-width:900px;margin:auto;padding:22px 16px 50px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{
+  width:48px;height:48px;border-radius:16px;
+  background:linear-gradient(135deg,#f49ac2,#d9438a);
+  display:grid;place-items:center;color:white;font-size:25px;
+}
+h1{font-size:23px;margin:0}
+.sub{font-size:13px;color:var(--muted)}
+.pill{background:white;border:1px solid var(--line);padding:8px 12px;border-radius:30px;font-size:12px;color:#a83270}
+.hero{
+  background:linear-gradient(120deg,#e95b9b,#f39ac0);
+  border-radius:24px;padding:23px;color:white;margin-bottom:18px;
+}
+.hero h2{margin:0 0 8px;font-size:22px}
+.hero p{margin:0;line-height:1.6;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{
+  background:white;border:1px solid var(--line);
+  border-radius:20px;padding:19px;
+  box-shadow:0 8px 24px #8f47630d;
+}
+.card h3{margin:0 0 8px;font-size:17px}
+.hint{font-size:13px;color:var(--muted);line-height:1.6;margin:0 0 14px}
+textarea,select,input{
+  width:100%;border:1px solid var(--line);border-radius:13px;
+  padding:12px;background:#fffafd;color:var(--ink);font:inherit;
+}
+textarea{min-height:120px;resize:vertical}
+label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}
+.row{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.btn{
+  border:0;border-radius:13px;padding:11px 15px;
+  font:600 14px system-ui;cursor:pointer;
+  background:var(--pink);color:white;text-decoration:none;
+  display:inline-block;
+}
+.secondary{background:#fff0f6;color:#a83270;border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.status{margin-top:12px;font-size:13px;color:#8b4c6b;line-height:1.5}
+.wide{grid-column:1/-1}
+.meter{height:7px;background:#fbe3ee;border-radius:8px;overflow:hidden;margin-top:12px}
+.meter span{display:block;width:0;height:100%;background:#e85b9b}
+iframe{width:100%;height:850px;border:0;border-radius:14px}
 footer{text-align:center;color:#9b8190;font-size:12px;margin-top:22px}
-@media(max-width:650px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.top{align-items:flex-start}.pill{font-size:11px}}
+@media(max-width:650px){
+  .grid{grid-template-columns:1fr}
+  .wide{grid-column:auto}
+  .top{align-items:flex-start}
+  .pill{font-size:11px}
+  iframe{height:750px}
+}
 </style>
 </head>
+
 <body>
 <div class="wrap">
+
 <header class="top">
- <div class="brand"><div class="logo">♫</div><div><h1>My Voice</h1><div class="sub">Free voice studio</div></div></div>
- <div class="pill">🌸 Pink Edition · Free MVP</div>
-</header>
-<section class="hero">
- <h2>Welcome, MD Mirajul Islam</h2>
- <p>বাংলা ও English টেক্সট লিখে আপনার ডিভাইসে থাকা Text-to-Speech কণ্ঠে শুনুন। নিজের অডিও রেকর্ড ও ডাউনলোডও করতে পারবেন।</p>
-</section>
-<main class="grid">
- <section class="card wide">
-  <h3>✍️ Text to Speech</h3><p class="hint">লেখা লিখুন, ভাষা বেছে নিন, তারপর Play চাপুন। এটি আপনার ফোন/ব্রাউজারের উপলব্ধ কণ্ঠ ব্যবহার করে—এখনো AI voice clone নয়।</p>
-  <textarea id="text" placeholder="এখানে বাংলা অথবা English লিখুন...">আসসালামু আলাইকুম। My Voice-এ আপনাকে স্বাগতম।</textarea>
-  <div class="grid" style="margin-top:10px">
-   <div><label for="lang">ভাষা</label><select id="lang"><option value="bn-BD">বাংলা</option><option value="en-US">English</option></select></div>
-   <div><label for="voice">ডিভাইসের কণ্ঠ</label><select id="voice"><option value="">Default voice</option></select></div>
+  <div class="brand">
+    <div class="logo">♫</div>
+    <div>
+      <h1>My Voice</h1>
+      <div class="sub">Free Voice Studio</div>
+    </div>
   </div>
-  <div class="row"><button class="btn" id="play">▶ Play</button><button class="btn secondary" id="stop">■ Stop</button></div>
-  <div class="status" id="speechStatus">কণ্ঠের তালিকা লোড হচ্ছে…</div>
- </section>
- <section class="card">
-  <h3>🎙️ নিজের অডিও রেকর্ড</h3><p class="hint">এখানে নিজের কণ্ঠ রেকর্ড করে MP3 নয়, ব্রাউজার-সমর্থিত অডিও ফরম্যাটে ডাউনলোড করতে পারবেন।</p>
-  <div class="row"><button class="btn" id="record">● রেকর্ড শুরু</button><button class="btn secondary" id="finish" disabled>রেকর্ড শেষ</button></div>
-  <div class="meter"><span id="meter"></span></div><div class="status" id="recStatus">রেকর্ডিং শুরু করতে অনুমতি দিন।</div>
+  <div class="pill">🌸 Pink Edition · Free MVP</div>
+</header>
+
+<section class="hero">
+  <h2>Welcome, MD Mirajul Islam</h2>
+  <p>আপনার নিজের কণ্ঠে অডিও তৈরি করার স্টুডিও। বাংলা ও English সাপোর্টসহ।</p>
+</section>
+
+<main class="grid">
+
+<section class="card wide">
+  <h3>✍️ Text to Speech</h3>
+  <p class="hint">লেখা লিখুন এবং ফোনের উপলব্ধ কণ্ঠে শুনুন। এটি AI Voice Clone নয়।</p>
+
+  <textarea id="text">আসসালামু আলাইকুম। My Voice-এ আপনাকে স্বাগতম।</textarea>
+
+  <div class="grid" style="margin-top:10px">
+    <div>
+      <label>ভাষা</label>
+      <select id="lang">
+        <option value="bn-BD">বাংলা</option>
+        <option value="en-US">English</option>
+      </select>
+    </div>
+    <div>
+      <label>ডিভাইসের কণ্ঠ</label>
+      <select id="voice">
+        <option value="">Default voice</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="row">
+    <button class="btn" id="play">▶ Play</button>
+    <button class="btn secondary" id="stop">■ Stop</button>
+  </div>
+  <div class="status" id="speechStatus">কণ্ঠ লোড হচ্ছে...</div>
+</section>
+
+<section class="card">
+  <h3>🎙️ Audio Recorder</h3>
+  <p class="hint">নিজের কণ্ঠ রেকর্ড করে শুনুন এবং ব্রাউজার-সমর্থিত অডিও ফরম্যাটে ডাউনলোড করুন।</p>
+
+  <div class="row">
+    <button class="btn" id="record">● রেকর্ড শুরু</button>
+    <button class="btn secondary" id="finish" disabled>রেকর্ড শেষ</button>
+  </div>
+
+  <div class="meter"><span id="meter"></span></div>
+  <div class="status" id="recStatus">রেকর্ডিং শুরু করতে মাইক্রোফোন অনুমতি দিন।</div>
+
   <audio id="audio" controls style="width:100%;margin-top:10px;display:none"></audio>
-  <div class="row"><a id="download" class="btn secondary" style="display:none;text-decoration:none" download="my-voice-recording.webm">অডিও ডাউনলোড</a></div>
- </section>
- <section class="card">
+
+  <div class="row">
+    <a id="download" class="btn secondary" style="display:none" download="my-voice-recording.webm">অডিও ডাউনলোড</a>
+  </div>
+</section>
+
+<section class="card">
   <h3>👤 Voice Profile</h3>
-<p class="hint">
-এখানে আপনার প্রোফাইলের নাম এই ব্রাউজারে সংরক্ষণ করা যাবে।
-AI Voice Cloning বর্তমানে ZONOS ডেমোর মাধ্যমে ব্যবহার করা হচ্ছে।
-আপনার ক্লোন করা কণ্ঠ My Voice-এ স্থায়ীভাবে সংরক্ষিত হয় না।
-</p>
-  <label>প্রোফাইলের নাম</label><input id="profile" value="My Voice" placeholder="আপনার নাম"/>
-  <div class="row"><button class="btn secondary" id="save">নাম সংরক্ষণ</button></div><div class="status" id="profileStatus">প্রোফাইলের নাম এই ব্রাউজারে রাখা হবে।</div>
- </section>
- <section class="card wide">
-  <h3>ℹ️ ফ্রি ব্যবহারের তথ্য</h3>
-  <p class="hint">এই MVP-তে কোনো পেইড API বা সাবস্ক্রিপশন নেই। Text-to-Speech আপনার ডিভাইসের speech engine-এর ওপর নির্ভর করে; বাংলা কণ্ঠ না থাকলে ফোনের Text-to-Speech সেটিংসে বাংলা voice data যোগ করতে হতে পারে। বন্ধুদের সঙ্গে ফাইলটি শেয়ার করলে তারাও নিজেদের ডিভাইসে চালাতে পারবে। অনলাইনে সবার জন্য চালু করতে আলাদা hosting লাগবে।</p>
- </section>
+  <p class="hint">
+    আপনার প্রোফাইলের নাম এই ব্রাউজারে সংরক্ষণ করা যাবে।
+    AI ক্লোন করা কণ্ঠ এখানে স্থায়ীভাবে সংরক্ষিত হয় না।
+  </p>
+
+  <label>প্রোফাইলের নাম</label>
+  <input id="profile" value="My Voice" placeholder="আপনার নাম">
+
+  <div class="row">
+    <button class="btn secondary" id="save">নাম সংরক্ষণ</button>
+  </div>
+  <div class="status" id="profileStatus">প্রোফাইলের নাম এই ব্রাউজারে রাখা হবে।</div>
+</section>
+
 <section class="card wide">
   <h3>🎙️ My Voice AI Studio</h3>
   <p class="hint">
-    নিজের কণ্ঠ ব্যবহার করে বাংলা ও English অডিও তৈরি করুন।
+    নিজের কণ্ঠের নমুনা ব্যবহার করে বাংলা ও English অডিও তৈরি করুন।
   </p>
 
   <p class="hint">
-    ধাপ ১: নিজের কণ্ঠ রেকর্ড বা Upload করুন।<br>
-    ধাপ ২: যে লেখা বলতে চান সেটি লিখুন।<br>
-    ধাপ ৩: Generate চাপুন।<br>
-    ধাপ ৪: অডিও শুনুন এবং WAV ডাউনলোড করুন।
-  </p>
-
-  <iframe
-    src="https://zyphra-zonos3-mini.hf.space/"
-    style="width:100%;height:850px;border:0;border-radius:14px"
-    allow="autoplay; microphone"
-    title="My Voice AI Studio">
-  </iframe>
-
-  <p class="hint">
-    কাজ না করলে নিচের লিংকে সরাসরি খুলুন।
-  </p>
-
-  <a href="https://zyphra-zonos3-mini.hf.space/"
-     target="_blank">
-    Open AI Voice Studio
-  </a>
-</section>
-  <p class="hint">
-    নিজের কণ্ঠ রেকর্ড করুন অথবা অডিও আপলোড করুন।
-    বাংলা ও English লেখা নিজের কণ্ঠে তৈরি করুন।
+    ১. নিজের কণ্ঠ রেকর্ড বা Upload করুন।<br>
+    ২. যে লেখা বলতে চান সেটি লিখুন।<br>
+    ৩. Generate চাপুন।<br>
+    ৪. অডিও শুনুন এবং WAV ডাউনলোড করুন।
   </p>
 
   <iframe
     src="https://zyphra-zonos3-mini.hf.space/"
-    style="width:100%;height:850px;border:0;border-radius:14px"
     allow="autoplay; microphone"
-    title="ZONOS AI Voice Cloning">
+    title="My Voice AI Studio"
+    loading="lazy">
   </iframe>
 
-  <p class="hint">
-    <a href="https://zyphra-zonos3-mini.hf.space/"
-       target="_blank">
-      আলাদা করে Voice Cloning খুলুন
+  <div class="row">
+    <a class="btn" href="https://zyphra-zonos3-mini.hf.space/" target="_blank" rel="noopener">
+      Open AI Voice Studio
     </a>
+  </div>
+
+  <p class="hint" style="margin-top:12px">
+    এটি একটি বাইরের AI ডেমো। My Voice-এ এখনো নিজস্ব AI ইঞ্জিন বা স্থায়ী Voice Clone Storage যুক্ত হয়নি।
   </p>
-</section> </main>
-<footer>My Voice Free · প্রাথমিক পরীক্ষামূলক সংস্করণ</footer>
+</section>
+
+<section class="card wide">
+  <h3>ℹ️ Free Usage Information</h3>
+  <p class="hint">
+    Text-to-Speech ফোনের Speech Engine ব্যবহার করে।
+    AI Voice Cloning বাইরের ডেমোর ওপর নির্ভরশীল।
+    বাইরের সার্ভারের ব্যবহারসীমা থাকতে পারে।
+    নিজের কণ্ঠের অডিও ব্যবহারের আগে অনুমতি নিশ্চিত করুন।
+  </p>
+</section>
+
+</main>
+
+<footer>
+  My Voice Free · Pink Edition · 2027
+</footer>
 </div>
+
 <script>
 const $=id=>document.getElementById(id);
-let voices=[], recorder=null, chunks=[], stream=null;
+
+let voices=[];
+let recorder=null;
+let chunks=[];
+let stream=null;
+let audioURL=null;
+
 function loadVoices(){
- if(!('speechSynthesis' in window)){ $('speechStatus').textContent='এই ব্রাউজারে Text-to-Speech সমর্থিত নয়।'; return; }
- voices=speechSynthesis.getVoices();
- const sel=$('voice'); sel.innerHTML='<option value="">Default voice</option>';
- voices.forEach((v,i)=>{const o=document.createElement('option');o.value=i;o.textContent=v.name+' ('+v.lang+')';sel.appendChild(o)});
- $('speechStatus').textContent=voices.length?'ডিভাইসের '+voices.length+'টি কণ্ঠ পাওয়া গেছে।':'ডিভাইসে আলাদা কণ্ঠ পাওয়া যায়নি; Default ব্যবহার হবে।';
+  if(!('speechSynthesis' in window)){
+    $('speechStatus').textContent='এই ব্রাউজারে TTS সমর্থিত নয়।';
+    return;
+  }
+
+  voices=speechSynthesis.getVoices();
+  const sel=$('voice');
+  sel.innerHTML='<option value="">Default voice</option>';
+
+  voices.forEach((v,i)=>{
+    const o=document.createElement('option');
+    o.value=i;
+    o.textContent=v.name+' ('+v.lang+')';
+    sel.appendChild(o);
+  });
+
+  $('speechStatus').textContent=voices.length
+    ? 'ডিভাইসের '+voices.length+'টি কণ্ঠ পাওয়া গেছে।'
+    : 'Default voice ব্যবহার হবে।';
 }
-if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}
+
+if('speechSynthesis' in window){
+  loadVoices();
+  speechSynthesis.onvoiceschanged=loadVoices;
+}
+
 $('play').onclick=()=>{
- const t=$('text').value.trim(); if(!t){$('speechStatus').textContent='আগে কিছু লেখা লিখুন।';return}
- if(!('speechSynthesis' in window)){ $('speechStatus').textContent='এই ব্রাউজারে TTS নেই।';return}
- speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t);u.lang=$('lang').value;
- const v=$('voice').value;if(v!==''&&voices[Number(v)])u.voice=voices[Number(v)];
- u.onstart=()=>$('speechStatus').textContent='অডিও চলছে…';u.onend=()=>$('speechStatus').textContent='প্লেব্যাক শেষ।';u.onerror=()=>$('speechStatus').textContent='কণ্ঠ চালাতে সমস্যা হয়েছে।';
- speechSynthesis.speak(u);
+  const t=$('text').value.trim();
+  if(!t){
+    $('speechStatus').textContent='আগে কিছু লেখা লিখুন।';
+    return;
+  }
+
+  if(!('speechSynthesis' in window))return;
+
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(t);
+  u.lang=$('lang').value;
+
+  const v=$('voice').value;
+  if(v!=='' && voices[Number(v)])u.voice=voices[Number(v)];
+
+  u.onstart=()=> $('speechStatus').textContent='অডিও চলছে...';
+  u.onend=()=> $('speechStatus').textContent='প্লেব্যাক শেষ।';
+  u.onerror=()=> $('speechStatus').textContent='অডিও চালাতে সমস্যা হয়েছে।';
+
+  speechSynthesis.speak(u);
 };
-$('stop').onclick=()=>{if('speechSynthesis'in window)speechSynthesis.cancel();$('speechStatus').textContent='বন্ধ করা হয়েছে।'};
+
+$('stop').onclick=()=>{
+  if('speechSynthesis' in window)speechSynthesis.cancel();
+  $('speechStatus').textContent='বন্ধ করা হয়েছে।';
+};
+
 $('record').onclick=async()=>{
- try{
-  if(!navigator.mediaDevices||!window.MediaRecorder)throw new Error('এই ব্রাউজারে রেকর্ডিং সমর্থিত নয়।');
-  stream=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];
-  recorder=new MediaRecorder(stream);recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
-  recorder.onstop=()=>{const blob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});const url=URL.createObjectURL(blob);$('audio').src=url;$('audio').style.display='block';$('download').href=url;$('download').style.display='inline-block';$('recStatus').textContent='রেকর্ডিং তৈরি হয়েছে। ডাউনলোড করতে পারেন।';stream.getTracks().forEach(t=>t.stop());$('meter').style.width='100%'};
-  recorder.start();$('record').disabled=true;$('finish').disabled=false;$('recStatus').textContent='রেকর্ডিং চলছে…';$('meter').style.width='35%';
- }catch(e){$('recStatus').textContent=e.message||'মাইক্রোফোন ব্যবহার করা যায়নি।'}
+  try{
+    if(!navigator.mediaDevices || !window.MediaRecorder){
+      throw new Error('এই ব্রাউজারে রেকর্ডিং সমর্থিত নয়।');
+    }
+
+    stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    chunks=[];
+
+    const types=['audio/webm;codecs=opus','audio/webm','audio/mp4'];
+    const mime=types.find(t=>MediaRecorder.isTypeSupported(t));
+    recorder=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream);
+
+    recorder.ondataavailable=e=>{
+      if(e.data.size)chunks.push(e.data);
+    };
+
+    recorder.onstop=()=>{
+      const blob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});
+
+      if(audioURL)URL.revokeObjectURL(audioURL);
+      audioURL=URL.createObjectURL(blob);
+
+      $('audio').src=audioURL;
+      $('audio').style.display='block';
+      $('download').href=audioURL;
+      $('download').download='my-voice-recording';
+      $('download').style.display='inline-block';
+
+      $('recStatus').textContent='রেকর্ডিং তৈরি হয়েছে।';
+      $('meter').style.width='100%';
+
+      stream.getTracks().forEach(t=>t.stop());
+    };
+
+    recorder.start();
+    $('record').disabled=true;
+    $('finish').disabled=false;
+    $('recStatus').textContent='রেকর্ডিং চলছে...';
+    $('meter').style.width='35%';
+
+  }catch(e){
+    $('recStatus').textContent=e.message||'মাইক্রোফোন ব্যবহার করা যায়নি।';
+  }
 };
-$('finish').onclick=()=>{if(recorder&&recorder.state!=='inactive')recorder.stop();$('record').disabled=false;$('finish').disabled=true};
-$('save').onclick=()=>{$('profileStatus').textContent='প্রোফাইলের নাম: '+$('profile').value+' (এই ব্রাউজারে সংরক্ষিত)';try{localStorage.setItem('myvoice-profile',$('profile').value)}catch(e){}};
-try{const n=localStorage.getItem('myvoice-profile');if(n)$('profile').value=n}catch(e){}
+
+$('finish').onclick=()=>{
+  if(recorder && recorder.state!=='inactive')recorder.stop();
+  $('record').disabled=false;
+  $('finish').disabled=true;
+};
+
+$('save').onclick=()=>{
+  const name=$('profile').value.trim();
+
+  if(!name){
+    $('profileStatus').textContent='একটি নাম লিখুন।';
+    return;
+  }
+
+  try{
+    localStorage.setItem('myvoice-profile',name);
+    $('profileStatus').textContent='প্রোফাইলের নাম সংরক্ষণ হয়েছে: '+name;
+  }catch(e){
+    $('profileStatus').textContent='নাম সংরক্ষণ করা যায়নি।';
+  }
+};
+
+try{
+  const name=localStorage.getItem('myvoice-profile');
+  if(name)$('profile').value=name;
+}catch(e){}
 </script>
+
 </body>
 </html>
